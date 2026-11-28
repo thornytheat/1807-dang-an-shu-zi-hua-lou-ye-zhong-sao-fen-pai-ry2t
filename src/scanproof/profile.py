@@ -1,0 +1,14 @@
+rescan_TITLE = '档案数字化漏页重扫分派'
+rescan_ROLE = '档案数字化班长'
+rescan_DOCUMENT = '卷宗重扫单'
+rescan_OUTCOME = '缺页事故概率'
+rescan_UNIT = '概率'
+rescan_ACTION = '分派卷宗重扫'
+rescan_HOLD = '冻结原件未定位卷'
+rescan_BASE_CAPACITY = 190
+rescan_CAPACITY_LABEL = '扫描台分钟'
+rescan_AREA_NAMES = ('人事卷', '工程卷', '历史卷')
+rescan_BRIEF = '重扫清单保留卷号、疑似漏页原因和扫描台占用。原卷未定位则冻结。'
+rescan_FIELDS = (('leaf_count', '原卷页数', '8', '62'), ('blank_count', '疑似空白页', '0', '13'), ('splice_count', '补页接缝', '0', '8'), ('skew_band', '偏斜角档', '1', '16'))
+rescan_ALGORITHM = 'boost'
+rescan_CLASSIFICATION = True
