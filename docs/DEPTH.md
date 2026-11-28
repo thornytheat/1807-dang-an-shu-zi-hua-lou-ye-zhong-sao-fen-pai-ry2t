@@ -8,7 +8,7 @@
 | M2 | scanning_log · 按收件与标签成熟时点分别回放三套时间窗 | 卷宗重扫单 | `src/scanproof/scanning_log/service.py` | `tests/test_scanning_log.py` |
 | M3 | page_probes · 按工艺派生指标、锁定训练窗口尺度和异常边界 | 卷宗重扫单 | `src/scanproof/page_probes/service.py` | `tests/test_page_probes.py` |
 | M4 | missing_boost · 训练主模型、逐单推断并留存可追溯参数 | 卷宗重扫单 | `src/scanproof/missing_boost/service.py` | `tests/test_missing_boost.py` |
-| M5 | scan_scorecard · 使用独立校准与留出窗，报告区间覆盖和历史基线 | 卷宗重扫单 | `src/scanproof/scan_scorecard/service.py` | `tests/test_scan_scorecard.py` |
+| M5 | scan_scorecard · 使用独立校准与留出窗，报告区间覆盖和历史基线，按留出评测放行分区校准 | 卷宗重扫单 | `src/scanproof/scan_scorecard/service.py`、`release.py` | `tests/test_scan_scorecard.py`、`test_release.py` |
 | M6 | scanner_shift · 按历史分桶和工位构成报告分布变化 | 卷宗重扫单 | `src/scanproof/scanner_shift/service.py` | `tests/test_scanner_shift.py` |
 | M7 | rescan_assignment · 按多条状态约束和可用容量形成处置单 | 卷宗重扫单 | `src/scanproof/rescan_assignment/service.py` | `tests/test_rescan_assignment.py` |
 | M8 | accession_log · 原子签发、并发拦截和 CSV 守恒导出 | 卷宗重扫单 | `src/scanproof/accession_log/service.py` | `tests/test_accession_log.py` |
@@ -27,6 +27,8 @@
 | TRAP-44 | 分布外警戒转人工 | 显式边界验证与可定位回执 | `src/scanproof/page_probes/service.py` | `tests/test_page_probes.py::test_ood_can_veto_a_high_point_forecast` |
 | TRAP-53 | 逐笔与批量推断一致 | 显式边界验证与可定位回执 | `src/scanproof/missing_boost/service.py` | `tests/test_missing_boost.py::test_batch_and_singleton_agree` |
 | TRAP-54 | 上游变化更新预览指纹 | 显式边界验证与可定位回执 | `src/scanproof/accession_log/service.py` | `tests/test_accession_log.py::test_changed_input_rejects_old_preview` |
+| TRAP-57 | 同批留出漏判变多的分区回退全馆校准 | 显式边界验证与可定位回执 | `src/scanproof/scan_scorecard/release.py` | `tests/test_release.py::test_miss_increase_keeps_global_despite_library_gain` |
+| TRAP-58 | 留出批次无确认漏页的分区转人工复核 | 显式边界验证与可定位回执 | `src/scanproof/scan_scorecard/release.py` | `tests/test_release.py::test_no_confirmed_positives_routes_area_to_manual` |
 
 ## 对账与不变量规则
 
